@@ -1,4 +1,4 @@
-.jack {
+.about-imgs {
     width: 300px; 
     height: auto;
     border-radius: 10px; 
@@ -9,6 +9,6 @@
 }
 
 /* Hover effect */
-.jack:hover {
+.about-imgs:hover {
     transform: scale(1.25); /* zoom on hover */
 }

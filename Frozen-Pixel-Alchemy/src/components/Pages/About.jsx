@@ -1,72 +1,56 @@
-
 import { useNavigate } from "react-router-dom";
-import Button from '../Shared/Button';
-import './AboutStylingSheet.css';
+import Button from "../Shared/Button";
+import "./AboutStylingSheet.css";
 
-    
-    const About = () => {
-    const navigate = useNavigate();
-    return (
-        <div>
-            <h2>
-                About Jack
-            </h2>
-            <img src='./public/Jack_Image.png' className="jack" alt="Jack" />
-            <p>
-                Jack is a passionate visual storyteller, blending artistry with technical precision to capture moments that resonate. With years of experience in photography, his work spans diverse genres, from intimate portraits to grand landscapes. Whether behind the lens or in front of an audience, Jack brings creativity, expertise, and a deep appreciation for the art of photography.
-            </p>
-            <h2>
-                Public Speaking, Presentations, and Workshops
-            </h2>
-            <p>
-                Jack is not only a photographer but also a dedicated educator and speaker. He regularly conducts workshops, presentations, and public talks focused on:
-            </p>
-            <ul>
-                <div>
+const aboutImages = import.meta.glob("/src/assets/Images/About/*.{png,jpg,jpeg,svg}", {
+  eager: true,
+  import: "default",
+});
 
-                    <li>
-                        Photography Techniques: Mastering composition, lighting, and post-processing.
-                    </li>
-                    <li>
-                        Industry Insights: The business of photography, branding, and building a portfolio.
-                    </li>
-                    <li>
-                        Creative Storytelling: How images can evoke emotion and narrate powerful stories. Through interactive sessions, Jack empowers aspiring photographers and professionals alike, helping them refine their skills and discover their unique visual voice.
-                    </li>
-                </div>
-            </ul>
+const aboutImageArray = Object.values(aboutImages);
 
+const About = () => {
+  const navigate = useNavigate();
 
-            <h2>
-                Official Partners and Sponsors
-            </h2>
-            <p>
-                Jack collaborates with a network of brands, industry leaders, and creative professionals who share his vision. His official partners and sponsors include:
-            </p>
-            <ul>
-                <li>
-                    Camera & Equipment Brands – Supporting innovation in imaging technology.
-                </li>
-                <li>
-                    Photography Studios & Agencies – Working alongside top-tier professionals.
-                </li>
-                <li>
-                    Art & Print Companies – Bringing Jack’s work to life through high-quality prints. These partnerships allow Jack to continuously push creative boundaries while delivering exceptional visual experiences.
-                </li>
-            </ul>
-            <h2>
-                Interested in Working With Jack?
-            </h2>
-            <p>
-                Jack is always open to new collaborations, commissions, and creative projects. Whether you're looking for a skilled photographer, a speaker for an event, or a strategic partnership, Jack would love to hear from you.
-            </p>
+  return (
+    <div className="about-container">
+      <h2>About Jack</h2>
+      <div className="about-imgs">
+        {aboutImageArray.map((imgSrc, index) => (
+          <img key={index} src={imgSrc} width="300px" height="auto" alt={`Jack - ${index + 1}`} />
+        ))}
+      </div>
 
-            {/* navigate to contact page on button click */}
-            <Button className="learn-more-btn" onClick={() => navigate("/contact")}>
-                             📩 Get in touch to discuss potential opportunities and bring your vision to life.
-                        </Button>
-                    </div>
-    );
+      <p>
+        Jack Monroe is a passionate visual storyteller, blending artistry with technical precision to capture moments that resonate. His work spans diverse genres, from intimate portraits to grand landscapes.
+      </p>
+
+      <h2>Public Speaking, Presentations, and Workshops</h2>
+      <p>
+        Jack is not only a photographer but also a dedicated educator and speaker. He regularly conducts workshops and public talks focused on:
+      </p>
+      <ul>
+        <li>📷 <b>Photography Techniques</b>: Mastering composition, lighting, and post-processing.</li>
+        <li>💼 <b>Industry Insights</b>: Understanding photography as a business and building a strong portfolio.</li>
+        <li>🎭 <b>Creative Storytelling</b>: Using images to evoke emotions and narrate powerful stories.</li>
+      </ul>
+
+      <h2>Official Partners and Sponsors</h2>
+      <p>Jack collaborates with top brands and creative professionals, including:</p>
+      <ul>
+        <li>📸 <b>Camera & Equipment Brands</b> – Supporting innovation in imaging technology.</li>
+        <li>🏢 <b>Photography Studios & Agencies</b> – Partnering with industry experts.</li>
+        <li>🖼️ <b>Art & Print Companies</b> – Producing high-quality prints of Jack’s work.</li>
+      </ul>
+
+      <h2>Interested in Working With Jack?</h2>
+      <p>Jack is open to new collaborations, commissions, and creative projects. Whether you're looking for a skilled photographer or a strategic partnership, Jack is ready to bring your vision to life.</p>
+
+      <Button className="learn-more-btn" onClick={() => navigate("/contact")}>
+        📩 Get in touch with Jack
+      </Button>
+    </div>
+  );
 };
 
 export default About;

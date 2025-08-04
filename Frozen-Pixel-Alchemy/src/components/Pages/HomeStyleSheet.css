@@ -116,12 +116,65 @@ cursor: url('https://fontawesome.com/icons/camera?f=classic&s=solid'), pointer;
   font-weight: bold;
 }
 
-.home-imgs {
+.home-imgs img, .clicks img {
   padding: 5px;
+  height: 250px;
   width: 100%; 
   max-width: 90%; 
   height: auto;
   display: block; 
   margin: 0 auto;
   box-shadow: 2px 2px 4px #10101066;
+}
+
+/* New styles for image containers and credits */
+.image-container {
+  position: relative;
+  margin: 10px;
+  display: inline-block;
+}
+
+.image-credit {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 5px;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-container:hover .image-credit {
+  opacity: 1;
+}
+
+.image-credit a {
+  color: #b0ec0c;
+  text-decoration: none;
+}
+
+.image-credit a:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  text-align: center;
+  padding: 2rem;
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  color: #c33;
+  margin: 1rem 0;
+}
+
+.home-imgs, .clicks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Button from '../Shared/Button';
+import useBookingSocket from '../../hooks/useBookingSockets'; // Custom hook for socket management
 
     // State variables for booking details
 const Booking = () => {
@@ -15,7 +16,9 @@ const Booking = () => {
     const [photographerList, setPhotographerList] = useState([]);
     const [confirmedBookings, setConfirmedBookings] = useState([]); 
 
-// to fetch photographers list and their timeslot
+    useBookingSocket(setConfirmedBookings);
+
+    // to fetch photographers list and their timeslot
     useEffect(() => {
         fetch('/Photographer-List.json')
             .then(response => response.json())

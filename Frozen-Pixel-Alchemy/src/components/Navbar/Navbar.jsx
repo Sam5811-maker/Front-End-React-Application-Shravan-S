@@ -26,7 +26,7 @@ const Navbar = () => {
                <div
             //  for Logo Container with Home Link
                     className="logo-container">
-                        <img src={logo} alt="Logo" />
+                        <img src={logo} className='App-logo' alt="Logo" />
                         <NavLink to="/" className="home">Home</NavLink>
                 </div>
                 {/* to display hamburger menu */}
